@@ -774,3 +774,42 @@ AgentRunOptionsStream = AgentRunOptionsStreamT
 
 # Agent response type (reuses RunResponse)
 AgentRunResponse = RunResponse
+
+
+# Image generation types
+class ImageUrlContent(TypedDict):
+    """Image URL content structure."""
+
+    url: str
+
+
+class ImageChoice(TypedDict):
+    """Image generation choice structure."""
+
+    logprobs: None
+    finish_reason: str
+    native_finish_reason: str
+    index: int
+    message: Dict[str, Any]
+
+
+class ImageUsage(TypedDict):
+    """Image generation usage information."""
+
+    prompt_tokens: int
+    completion_tokens: int
+    total_tokens: int
+    prompt_tokens_details: Dict[str, int]
+    completion_tokens_details: Dict[str, int]
+
+
+class ImageGenerationResponse(TypedDict):
+    """Response from image generation."""
+
+    id: str
+    provider: str
+    model: str
+    object: str
+    created: int
+    choices: List[ImageChoice]
+    usage: ImageUsage
