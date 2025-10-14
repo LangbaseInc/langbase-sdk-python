@@ -1,5 +1,6 @@
 import json
 import os
+import urllib.request
 
 from dotenv import load_dotenv
 
@@ -14,28 +15,26 @@ def main():
     google_api_key = os.getenv("GOOGLE_API_KEY")
 
     if not langbase_api_key:
-        print("❌ LANGBASE_API_KEY is not set in environment variables")
-        return
+        print("❌ Missing LANGBASE_API_KEY in environment variables.")
+        exit(1)
 
     if not google_api_key:
-        print("❌ GOOGLE_API_KEY is not set in environment variables")
-        print("Please add your Google API key to the .env file")
-        return
+        print("❌ Missing GOOGLE_API_KEY in environment variables.")
+        exit(1)
 
     langbase = Langbase(api_key=langbase_api_key)
 
-    try:
-        result = langbase.images.generate(
-            prompt="A futuristic cityscape with flying cars and neon lights, cyberpunk style, highly detailed, 8k resolution",
-            model="google:gemini-2.5-flash-image-preview",
-            api_key=google_api_key,
-        )
+    result = langbase.images.generate(
+        prompt="A futuristic cityscape with flying cars and neon lights, cyberpunk style, highly detailed, 8k resolution",
+        model="google:gemini-2.5-flash-image-preview",
+        api_key=google_api_key,
+    )
 
-        print("✅ Image generated successfully!")
-        print("Generated images:", json.dumps(result, indent=2))
-
-    except Exception as error:
-        print(f"❌ Error generating image: {error}")
+    # Extract image URL and download
+    image_url = result["choices"][0]["message"]["images"][0]["image_url"]["url"]
+    output_path = "generated_image_google.png"
+    urllib.request.urlretrieve(image_url, output_path)
+    print(f"Image generated and saved to: {output_path}")
 
 
 if __name__ == "__main__":

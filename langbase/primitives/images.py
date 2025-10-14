@@ -2,7 +2,7 @@
 Images API client for the Langbase SDK.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from langbase.constants import IMAGES_ENDPOINT
 from langbase.request import Request
@@ -75,28 +75,17 @@ class Images:
         image_params: Dict[str, Any] = {
             "prompt": prompt,
             "model": model,
+            "width": width,
+            "height": height,
+            "image_url": image_url,
+            "steps": steps,
+            "n": n,
+            "negative_prompt": negative_prompt,
+            **kwargs,
         }
 
-        if width is not None:
-            image_params["width"] = width
-
-        if height is not None:
-            image_params["height"] = height
-
-        if image_url is not None:
-            image_params["image_url"] = image_url
-
-        if steps is not None:
-            image_params["steps"] = steps
-
-        if n is not None:
-            image_params["n"] = n
-
-        if negative_prompt is not None:
-            image_params["negative_prompt"] = negative_prompt
-
-        # Add any additional parameters
-        image_params.update(kwargs)
+        # Filter out None values
+        image_params = {k: v for k, v in image_params.items() if v is not None}
 
         try:
             return self.request.post(

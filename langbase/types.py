@@ -777,12 +777,6 @@ AgentRunResponse = RunResponse
 
 
 # Image generation types
-class ImageUrlContent(TypedDict):
-    """Image URL content structure."""
-
-    url: str
-
-
 class ImageChoice(TypedDict):
     """Image generation choice structure."""
 
