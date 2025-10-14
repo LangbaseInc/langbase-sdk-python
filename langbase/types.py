@@ -9,8 +9,6 @@ from typing import Any, Dict, List, Optional, Protocol, Union, runtime_checkable
 
 from typing_extensions import Literal, TypedDict
 
-# NotRequired removed - using Optional instead
-
 # Base types and constants
 GENERATION_ENDPOINTS = [
     "/v1/pipes/run",
