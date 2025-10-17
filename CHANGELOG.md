@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.5] - 2025-10-17
+
+📦 NEW: Images Support in Langbase
+
 ## [0.0.4] - 2025-08-18
 
 🐛 FIX: Error handling

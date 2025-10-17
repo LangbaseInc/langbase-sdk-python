@@ -1,9 +1,9 @@
 [project]
 name = "langbase"
-version = "0.0.4"
+version = "0.0.5"
 description = "Python SDK for the Langbase API"
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 authors = [
     { name = "Ahmad Awais", email = "aa@ahmadawais.com" },
     { name = "Ahmad Bilal", email = "bilal@langbase.com" },
@@ -26,7 +26,6 @@ keywords = [
 ]
 classifiers = [
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.7",
