@@ -10,6 +10,7 @@ from typing import Optional
 from .primitives.agent import Agent
 from .primitives.chunker import Chunker
 from .primitives.embed import Embed
+from .primitives.images import Images
 from .primitives.memories import Memories
 from .primitives.parser import Parser
 from .primitives.pipes import Pipes
@@ -43,6 +44,7 @@ class Langbase:
         self.agent = Agent(self)
         self.chunker_client = Chunker(self)
         self.embed_client = Embed(self)
+        self.images = Images(self)
         self.memories = Memories(self)
         self.parser_client = Parser(self)
         self.pipes = Pipes(self)
